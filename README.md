@@ -50,3 +50,7 @@ It creates working docs under `docs/sk-ai-sdlc/<feature-slug>/` in the target pr
 **Sandip Kalbhile**
 - GitHub: [@skalbhile](https://github.com/skalbhile)
 - Email: sakalbhile@gmail.com
+
+## License
+
+MIT — see [LICENSE](LICENSE).

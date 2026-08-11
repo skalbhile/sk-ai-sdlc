@@ -1,7 +1,7 @@
 ---
 name: sk-ai-sdlc
 description: >-
-  Structured, gated feature-development workflow for building software the way SK works:
+  Structured, gated feature-development workflow for building software in a disciplined, reviewable way:
   discuss and freeze requirements, write a SOLID plan, break it into phases and tickets,
   then implement each ticket through Design → Code → Tests → Manual browser test → Verify
   with sample data → Fix → Self-review → Commit, documenting throughout. One git branch per
@@ -15,8 +15,8 @@ description: >-
 # sk-ai-sdlc — Adaptive Feature Development Workflow
 
 This skill runs a feature from idea to committed, documented code through a small number of
-**approval gates**. It is the workflow SK uses on projects like MadnikarInfra and Sk Email
-Builder, generalized so anyone can invoke it.
+**approval gates**. It is a general-purpose workflow: point it at any project and it adapts to
+the codebase and the size of the change.
 
 Two ideas govern everything:
 
@@ -106,12 +106,24 @@ The gates still apply at every size (you still get sign-off on the brief); only 
 size of documents* shrinks. Emitting the whole suite for an S task is the failure mode to avoid —
 it spends context the change doesn't warrant.
 
+**Combined gate for small‑M.** When a task sizes to M but is on the small side — roughly ≤3
+tickets, no migrations, no new architectural surface — you MAY present Requirements, Plan, and
+Breakdown together at a **single consolidated gate** for one approval, instead of three separate
+ones. It's still a real freeze: summarize scope, approach, and the ticket list in one message and
+wait for explicit go-ahead. Keep the three separate gates for L tasks, anything with migrations or
+data risk, or when the user wants to challenge the design step by step. When you combine, say so
+("presenting requirements + plan + tickets together — small-M") so the user can ask you to split.
+
 Create `docs/sk-ai-sdlc/<feature-slug>/progress.md` (and the size-appropriate docs above) and
 record the plan.
 
 ---
 
 ## Phase 1 — Requirements (FREEZE gate)
+
+> For a small‑M task you may fold this gate into a single combined gate with Phases 2–3
+> (see *Combined gate for small‑M* in Phase 0). The freeze still stands; only the number of
+> approval round-trips shrinks.
 
 Goal: turn a fuzzy ask into a clear, agreed scope **before** designing anything.
 

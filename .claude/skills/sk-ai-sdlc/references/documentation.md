@@ -45,6 +45,21 @@ context window and token budget. Keep them lean:
 - **A doc you must read in full to use is too long.** Aim for skimmable. Terseness here buys
   room for the actual code.
 
+## Committing the docs
+
+These working docs are part of the feature's trail, but whether they belong in version control
+is a per-project call — make it explicit, don't default silently.
+
+- **Default:** commit `docs/sk-ai-sdlc/<feature-slug>/` alongside the feature (in-repo
+  traceability, consistent with commit-per-ticket). Include the current docs in the ticket's
+  commit.
+- **Confirm once, early.** At the Phase 3 gate (or before the first commit), confirm the intent
+  with the user and honor the project's convention: if the repo gitignores planning/scratch docs
+  — or the team keeps them out of VCS — keep them local (or gitignored) instead. Record the
+  choice in `decisions.md` so later tickets don't re-litigate it.
+- **Never commit secrets.** No credentials, tokens, internal URLs, or customer data in the docs —
+  they're as public as the repo.
+
 ## Principles
 
 - **`progress.md` is sacred.** It's how work resumes across sessions — keep it truthful and
